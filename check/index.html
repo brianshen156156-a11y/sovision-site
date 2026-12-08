@@ -119,7 +119,7 @@ function finish(){
  S.step='res';render();
  var hot=S.ans[0]>0&&/6 千～2 萬|2 萬以上/.test(S.qual.budget||'')&&/這個月|3 個月內/.test(S.qual.when||'');
  var payload={info:S.info,qual:S.qual,ans:S.ans.map(function(a,i){return QS[i].o[a];}),total:total,cat:cat,weak:weak,tier:tier,hot:hot};
- payload.kind='check';fetch('https://script.google.com/macros/s/AKfycbzjkoHvK0q5GpKgFqNZhK2VQcs25MX5U9_eEIrBHlVbq-PAk-cWRJoWtLz8vKVMCqyzdQ/exec',{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)}).then(function(){S.saved=true;render();}).catch(function(){});
+ payload.kind='check';try{payload.u=(new URLSearchParams(location.search)).get('u')||'';}catch(e){payload.u='';}fetch('https://script.google.com/macros/s/AKfycbzjkoHvK0q5GpKgFqNZhK2VQcs25MX5U9_eEIrBHlVbq-PAk-cWRJoWtLz8vKVMCqyzdQ/exec',{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)}).then(function(){S.saved=true;render();}).catch(function(){});
 }
 render();
 </script></body></html>
