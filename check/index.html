@@ -1,0 +1,125 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IG 老闆健檢分數｜所見行銷</title>
+<meta name="description" content="回答 13 題，3 分鐘拿到你的 IG 分數，知道卡在曝光、內容、名單、成交哪一關。">
+<meta property="og:title" content="IG 老闆健檢分數｜所見行銷">
+<meta property="og:image" content="https://sovision.com.tw/og.jpg">
+<link rel="icon" href="/og.jpg">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0b0b;color:#f2f2f2;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif;min-height:100vh}
+.wrap{max-width:520px;margin:0 auto;padding:28px 20px 60px}
+.brand{font-size:13px;letter-spacing:.2em;color:#c9a54a;margin-bottom:22px}
+h1{font-size:30px;line-height:1.3;margin-bottom:14px}
+h1 em{font-style:normal;color:#f1c75b}
+.sub{color:#bbb;font-size:16px;line-height:1.7;margin-bottom:26px}
+.btn{display:block;width:100%;border:0;border-radius:14px;background:#f1c75b;color:#111;font-size:18px;font-weight:800;padding:17px;cursor:pointer;text-align:center;text-decoration:none}
+.btn:disabled{opacity:.4}
+.ghost{background:transparent;color:#aaa;border:1px solid #333;font-weight:600;margin-top:10px}
+.bar{height:6px;background:#222;border-radius:4px;margin-bottom:24px;overflow:hidden}
+.bar i{display:block;height:100%;background:#f1c75b;width:0;transition:width .3s}
+.q{font-size:21px;font-weight:700;line-height:1.5;margin-bottom:18px}
+.cat{font-size:13px;color:#c9a54a;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;background:#161616;border:1px solid #2c2c2c;border-radius:14px;color:#eee;font-size:17px;padding:16px 18px;margin-bottom:12px;cursor:pointer}
+.opt:active,.opt.on{border-color:#f1c75b;background:#221d0f}
+label{display:block;font-size:15px;color:#bbb;margin:16px 0 8px}
+input{width:100%;background:#161616;border:1px solid #2c2c2c;border-radius:12px;color:#fff;font-size:17px;padding:14px}
+.note{font-size:13px;color:#777;line-height:1.6;margin:14px 0 18px}
+.score{text-align:center;margin:10px 0 6px}
+.score b{font-size:72px;color:#f1c75b}.score span{font-size:22px;color:#aaa}
+.tier{text-align:center;font-size:20px;font-weight:800;margin-bottom:6px}
+.tdesc{text-align:center;color:#bbb;line-height:1.7;margin-bottom:24px}
+.row{margin-bottom:12px}.row .t{display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px}
+.row .b{height:10px;background:#222;border-radius:6px;overflow:hidden}.row .b i{display:block;height:100%;background:#f1c75b}
+.row.weak .b i{background:#ff6b5b}
+.box{background:#151515;border:1px solid #2c2c2c;border-radius:16px;padding:20px;margin:24px 0}
+.box h3{font-size:18px;margin-bottom:12px}.box h3 em{font-style:normal;color:#ff8a7a}
+.box li{margin:0 0 10px 20px;line-height:1.6}
+.hide{display:none}
+</style></head><body><div class="wrap" id="app"></div>
+<script>
+var QUAL=[
+ {k:'type',q:'你的店是哪一種？',o:['餐飲','美業','零售','教室課程','服務業','其他']},
+ {k:'budget',q:'每月願意花在行銷的錢大概多少？',o:['3 千以下','3 千～6 千','6 千～2 萬','2 萬以上']},
+ {k:'when',q:'想多快開始改善？',o:['這個月','3 個月內','先了解看看']}
+];
+var QS=[
+ {c:'曝光',q:'你一週發幾支短影音（Reels）？',o:['0 支','1～2 支','3 支以上']},
+ {c:'曝光',q:'最近一個月，有沒有一支片的觀看是平常的 3 倍以上？',o:['沒有','不知道','有']},
+ {c:'曝光',q:'陌生人看你的 IG 簡介 3 秒，知道你賣什麼、在哪、怎麼買嗎？',o:['不知道','大概知道','一看就懂']},
+ {c:'內容',q:'你的片第一秒通常在拍什麼？',o:['店門口或產品特寫','看情況','客人的問題或成品結果']},
+ {c:'內容',q:'拍片之前，你會先找同行爆紅的片來參考嗎？',o:['不會','偶爾','每次都會']},
+ {c:'內容',q:'你能每週穩定更新嗎？',o:['常常斷掉','勉強可以','很穩定']},
+ {c:'名單',q:'片尾有沒有叫客人「留言○○，我私訊傳給你」？',o:['沒有','偶爾','每支都有']},
+ {c:'名單',q:'有人留言或私訊，你多久會回？',o:['隔天以後','當天','有自動回覆']},
+ {c:'成交',q:'客人私訊問價之後，你有固定的跟進方式嗎？',o:['沒有','看心情','有固定流程']},
+ {c:'成交',q:'你知道上個月有幾個客人是從 IG 來的嗎？',o:['不知道','大概知道','有記錄']}
+];
+var TIPS={
+ '曝光':['一週至少發 2 支，固定同一天、同一時間發','把你最近觀看最高那支的開頭，換一個產品再拍一次','簡介第一行寫清楚：賣什麼＋在哪裡＋怎麼訂'],
+ '內容':['第一秒改拍客人的問題或成品結果，不要拍店門口','每次拍之前，先找 3 支同行近 3 個月的爆紅片，照它的結構拍','一次拍一批存起來，每週固定發，不要拍一支發一支'],
+ '名單':['每支片尾加一句「留言○○，我私訊傳給你」','設定留言關鍵字自動私訊，半夜有人留言也回得到','私訊裡附上 LINE，把客人留在你自己手上'],
+ '成交':['問價的客人 24 小時內一定回，並多問一句他的需求','準備一張報價小卡，附 2 個真實客人的評價','每月記一次：客人是從 IG、朋友介紹還是路過來的']
+};
+var S={step:'intro',info:{},qual:{},ans:[]};
+var app=document.getElementById('app');
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function render(){
+ var h='<div class="brand">SOVISION 所見行銷</div>';
+ if(S.step==='intro'){
+  h+='<h1>你的片有人看，<br><em>沒人問？</em></h1><div class="sub">回答 13 題，3 分鐘拿到你的 IG 分數，知道卡在曝光、內容、名單、成交哪一關，以及這週就能改的 3 件事。</div><button class="btn" onclick="go(\'info\')">開始健檢（免費）</button>';
+ }else if(S.step==='info'){
+  h+='<div class="bar"><i style="width:4%"></i></div><div class="q">先留一下資料，結果會同時傳給你</div>'+
+  '<label>店名</label><input id="shop" value="'+esc(S.info.shop||'')+'" placeholder="例如：所見咖啡">'+
+  '<label>IG 帳號</label><input id="ig" value="'+esc(S.info.ig||'')+'" placeholder="@你的帳號">'+
+  '<label>LINE ID 或電話</label><input id="contact" value="'+esc(S.info.contact||'')+'" placeholder="方便聯絡你的方式">'+
+  '<div class="note">資料只用來給你健檢結果，以及跟你聯絡，不會給別人。</div><button class="btn" onclick="saveInfo()">下一步</button>';
+ }else if(S.step==='qual'||S.step==='qs'){
+  var isQ=S.step==='qs', list=isQ?QS:QUAL, i=S.idx, total=QUAL.length+QS.length, done=(isQ?QUAL.length:0)+i;
+  var it=list[i];
+  h+='<div class="bar"><i style="width:'+Math.round(8+done/total*92)+'%"></i></div>';
+  h+='<div class="cat">'+(isQ?it.c+'｜第 '+(i+1)+' / '+QS.length+' 題':'先了解你的店')+'</div><div class="q">'+esc(it.q)+'</div>';
+  it.o.forEach(function(o,j){h+='<button class="opt" onclick="pick('+j+')">'+esc(o)+'</button>';});
+  h+='<button class="btn ghost" onclick="back()">上一題</button>';
+ }else if(S.step==='res'){
+  var r=S.res;
+  h+='<div class="score"><b>'+r.total+'</b><span> / 100</span></div><div class="tier">'+r.tier+'</div><div class="tdesc">'+r.tdesc+'</div>';
+  ['曝光','內容','名單','成交'].forEach(function(c){var p=Math.round(r.cat[c]/r.max[c]*100);h+='<div class="row'+(c===r.weak?' weak':'')+'"><div class="t"><span>'+c+'</span><span>'+p+' 分</span></div><div class="b"><i style="width:'+p+'%"></i></div></div>';});
+  h+='<div class="box"><h3>你最弱的是 <em>'+r.weak+'</em>，這週就能改的 3 件事</h3><ol>'+TIPS[r.weak].map(function(t){return '<li>'+t+'</li>';}).join('')+'</ol></div>';
+  h+='<a class="btn" href="https://line.me/R/ti/p/@359rkpnf" target="_blank">加 LINE，約 30 分鐘聊你的帳號</a><div class="note" style="text-align:center">'+(S.saved?'結果已送出，我們會用你留的方式聯絡你。':'')+'</div>';
+ }
+ app.innerHTML=h; window.scrollTo(0,0);
+}
+function go(s){S.step=s;render();}
+function saveInfo(){
+ var shop=document.getElementById('shop').value.trim(),ig=document.getElementById('ig').value.trim(),ct=document.getElementById('contact').value.trim();
+ S.info={shop:shop,ig:ig,contact:ct};
+ if(!shop||!ct){alertBox('店名和聯絡方式要填喔');return;}
+ S.step='qual';S.idx=0;render();
+}
+function alertBox(m){var n=document.querySelector('.note');if(n){n.textContent=m;n.style.color='#ff8a7a';}}
+function pick(j){
+ if(S.step==='qual'){S.qual[QUAL[S.idx].k]=QUAL[S.idx].o[j];if(S.idx<QUAL.length-1){S.idx++;}else{S.step='qs';S.idx=0;}}
+ else{S.ans[S.idx]=j;if(S.idx<QS.length-1){S.idx++;}else{finish();return;}}
+ render();
+}
+function back(){
+ if(S.step==='qs'){if(S.idx>0)S.idx--;else{S.step='qual';S.idx=QUAL.length-1;}}
+ else if(S.step==='qual'){if(S.idx>0)S.idx--;else S.step='info';}
+ render();
+}
+function finish(){
+ var cat={'曝光':0,'內容':0,'名單':0,'成交':0},max={'曝光':0,'內容':0,'名單':0,'成交':0},total=0;
+ QS.forEach(function(q,i){var v=S.ans[i]*5;cat[q.c]+=v;max[q.c]+=10;total+=v;});
+ var weak='曝光',low=2;['曝光','內容','名單','成交'].forEach(function(c){var p=cat[c]/max[c];if(p<low){low=p;weak=c;}});
+ var tier,tdesc;
+ if(total<50){tier='起步';tdesc='基本功還沒到位。先把下面 3 件事做起來，2 週後再測一次。';}
+ else if(total<75){tier='卡關';tdesc='你有在做，但流量還沒變成客人。問題通常不在拍得好不好，而在最弱的那一關。';}
+ else{tier='穩定';tdesc='底子很好。下一步是把留言、私訊、名單變成固定的流程。';}
+ S.res={total:total,cat:cat,max:max,weak:weak,tier:tier,tdesc:tdesc};
+ S.step='res';render();
+ var hot=S.ans[0]>0&&/6 千～2 萬|2 萬以上/.test(S.qual.budget||'')&&/這個月|3 個月內/.test(S.qual.when||'');
+ var payload={info:S.info,qual:S.qual,ans:S.ans.map(function(a,i){return QS[i].o[a];}),total:total,cat:cat,weak:weak,tier:tier,hot:hot};
+ payload.kind='check';fetch('https://script.google.com/macros/s/AKfycbzjkoHvK0q5GpKgFqNZhK2VQcs25MX5U9_eEIrBHlVbq-PAk-cWRJoWtLz8vKVMCqyzdQ/exec',{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)}).then(function(){S.saved=true;render();}).catch(function(){});
+}
+render();
+</script></body></html>
